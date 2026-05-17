@@ -1,0 +1,76 @@
+# uESA Population Configuration — Israel
+# ---
+# Used by setup/population_config.py to configure the agent for Israeli civilians.
+
+population: israel
+display_name: "Israel / ישראל"
+
+languages:
+  primary: he       # Hebrew
+  secondary: en     # English (fallback / dual-language population)
+  rtl: true         # Right-to-left rendering for Hebrew
+
+shelter:
+  local_name: "ממד / מקלט"         # Mamad (apartment safe room) / Miklat (public shelter)
+  types:
+    - mamad          # Reinforced room in apartment (modern buildings)
+    - miklat         # Public bomb shelter
+    - mamerh         # Reinforced stairwell
+  standard_duration_minutes: 10    # Minimum stay after all-clear siren
+  all_clear_signal: "תרועה אחת רציפה"  # One continuous siren = all-clear in Israel
+
+alert_systems:
+  primary: "Pikud HaOref"          # Israel Home Front Command
+  app: "אזעקה אמת"                 # Red Alert app (Tzeva Adom)
+  siren_pattern:
+    warning: "intermittent"        # Intermittent siren = incoming threat
+    all_clear: "continuous"        # Continuous siren = all clear
+  trusted_feeds:
+    - url: "https://www.oref.org.il/en"
+      name: "Home Front Command (EN)"
+    - url: "https://www.oref.org.il"
+      name: "פיקוד העורף"
+  # NOTE: feeds only used when internet is available
+
+threat_types:
+  - rockets
+  - missiles
+  - drones
+  - infiltration
+  - earthquake    # Israel sits on seismic fault lines
+
+emergency_services:
+  police: "100"
+  ambulance: "101"       # Magen David Adom
+  fire: "102"
+  home_front: "104"
+  unified_emergency: "112"
+
+medical:
+  poison_control: "1201"
+  rag_priority_docs:
+    - "mda_first_aid_he.pdf"
+    - "who_trauma_care_en.pdf"
+
+radio:
+  emergency_broadcast_freq_mhz: 103.6    # Kan Bet (public broadcast)
+  backup_freq_mhz: 88.0
+  protocol: fm
+
+rag:
+  # Documents in data/rag_docs/shared/ are available to all agents and populations.
+  # Documents in data/rag_docs/population_specific/israel/ are indexed only into
+  # the 'israel_specific' ChromaDB collection.
+  # Most documents are in English; some may be in Hebrew.
+  # The model may search multiple times in different languages if needed.
+  shared_dir: data/rag_docs/shared
+  population_dir: data/rag_docs/population_specific/israel
+  primary_doc_language: en
+  additional_doc_languages: [he]
+
+counselling:
+  child_age_range: [3, 16]
+  stress_protocol: "Israeli Home Front Command psychological guidelines"
+  activities_language: he
+
+system_prompt_key: israel

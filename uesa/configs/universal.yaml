@@ -1,0 +1,69 @@
+# uESA Population Configuration — Universal (Default)
+# ---
+# Fallback configuration for any population not yet specifically implemented.
+# Uses English and generic emergency protocols.
+
+population: universal
+display_name: "Universal / Generic"
+
+languages:
+  primary: en
+  secondary: null
+  rtl: false
+
+shelter:
+  local_name: "Emergency Shelter"
+  types:
+    - interior_room   # Interior room, lowest floor, away from windows
+    - basement
+    - designated_shelter
+  standard_duration_minutes: 15
+  all_clear_signal: "Official all-clear broadcast from local authorities"
+
+alert_systems:
+  primary: "Local civil defense / emergency broadcast system"
+  trusted_feeds:
+    - url: "https://www.who.int/emergencies"
+      name: "WHO Emergencies"
+    - url: "https://reliefweb.int"
+      name: "ReliefWeb"
+  note: "Configure local alert feeds during setup."
+
+threat_types:
+  - conflict
+  - natural_disaster
+  - chemical
+  - biological
+  - radiological
+  - earthquake
+  - flood
+  - wildfire
+
+emergency_services:
+  note: "Configure local emergency numbers during setup."
+  international_sos: "112"    # Works in most countries
+
+medical:
+  rag_priority_docs:
+    - "who_first_aid_manual_en.pdf"
+    - "who_trauma_care_en.pdf"
+    - "ifrc_emergency_handbook_en.pdf"
+
+radio:
+  note: "Configure local emergency broadcast frequency during setup."
+  protocol: fm
+
+rag:
+  # Universal population uses only the shared collection.
+  # Documents are primarily in English.
+  shared_dir: data/rag_docs/shared
+  population_dir: null
+  primary_doc_language: en
+  additional_doc_languages: []
+
+counselling:
+  child_age_range: [3, 16]
+  stress_protocol: "WHO psychological first aid guidelines"
+  activities_language: en
+
+system_prompt_key: universal

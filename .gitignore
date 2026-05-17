@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Large binary / reference files — keep out of git
+*.pdf
+*.epub
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Large images / video assets in docs
+uesa/docs/assets/video/
+uesa/docs/assets/images/*.mp4
+uesa/docs/assets/images/*.png
+uesa/docs/assets/images/*.jpeg
+uesa/docs/assets/images/*.jpg
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# FAISS index files (built at runtime)
+*.faiss
+*.index
+
+# Local env / secrets
+.env
+*.key

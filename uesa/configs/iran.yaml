@@ -1,0 +1,76 @@
+# uESA Population Configuration — Iran
+# ---
+# Used by setup/population_config.py to configure the agent for Iranian civilians.
+
+population: iran
+display_name: "Iran / ایران"
+
+languages:
+  primary: fa       # Farsi (Persian)
+  secondary: en     # English (fallback)
+  rtl: true         # Right-to-left rendering for Farsi
+
+shelter:
+  local_name: "پناهگاه"            # Panâhgâh — shelter
+  types:
+    - basement       # Underground basement
+    - interior_room  # Interior room away from windows
+    - public_shelter # Government-designated public shelters
+  standard_duration_minutes: 15
+  all_clear_signal: "پایان اعلام وضعیت اضطراری"
+
+alert_systems:
+  primary: "IRCS / Civil Defense"   # Iranian Red Crescent / Sازمان پدافند غیرعامل
+  siren_pattern:
+    warning: "intermittent"
+    all_clear: "continuous"
+  trusted_feeds:
+    # Only used when internet is available
+    - url: "https://www.ircs.ir"
+      name: "جمعیت هلال احمر"
+    - url: "https://www.pdaf.ir"
+      name: "سازمان پدافند غیرعامل"
+  note: "Feed availability may vary; offline operation is the primary mode."
+
+threat_types:
+  - airstrikes
+  - missiles
+  - earthquake      # Iran is highly seismically active
+  - chemical        # Historical context; detection guidance included
+  - flood
+
+emergency_services:
+  police: "110"
+  ambulance: "115"
+  fire: "125"
+  emergency_coordination: "112"
+
+medical:
+  poison_control: "1490"
+  rag_priority_docs:
+    - "ircs_first_aid_fa.pdf"
+    - "who_trauma_care_en.pdf"
+    - "earthquake_injury_mgmt.pdf"
+
+radio:
+  emergency_broadcast_freq_mhz: 103.5    # IRIB Radio Iran
+  backup_freq_mhz: 94.3
+  protocol: fm
+
+rag:
+  # Documents in data/rag_docs/shared/ are available to all agents and populations.
+  # Documents in data/rag_docs/population_specific/iran/ are indexed only into
+  # the 'iran_specific' ChromaDB collection.
+  # Most documents are in English; some may be in Farsi.
+  # The model may search multiple times in different languages if needed.
+  shared_dir: data/rag_docs/shared
+  population_dir: data/rag_docs/population_specific/iran
+  primary_doc_language: en
+  additional_doc_languages: [fa]
+
+counselling:
+  child_age_range: [3, 16]
+  stress_protocol: "WHO psychological first aid guidelines"
+  activities_language: fa
+
+system_prompt_key: iran

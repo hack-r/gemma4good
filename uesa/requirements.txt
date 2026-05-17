@@ -1,0 +1,35 @@
+# uESA — Universal Emergency Shelter Agent
+# Core dependencies
+# Install: pip install -r requirements.txt
+
+# ── Model & inference ──────────────────────────────────────────────────────────
+torch>=2.8.0
+transformers>=5.0.0
+accelerate
+bitsandbytes          # 4-bit / 8-bit quantization
+peft                  # LoRA adapter loading
+
+# ── RAG ────────────────────────────────────────────────────────────────────────
+chromadb
+sentence-transformers
+pypdf                 # PDF extraction
+
+# ── Data / training ────────────────────────────────────────────────────────────
+datasets
+trl                   # SFTTrainer for fine-tuning
+
+# ── UI ─────────────────────────────────────────────────────────────────────────
+gradio
+
+# ── Config & utilities ─────────────────────────────────────────────────────────
+pyyaml
+
+# ── SDR / radio (optional — best-effort, non-fatal if hardware absent) ─────────
+# Uncomment whichever matches your hardware:
+# pyrtlsdr            # RTL-SDR dongles (RTL2832U chipset, ~$25)
+# SoapySDR            # Broadest SDR compatibility (RTL-SDR, HackRF, LimeSDR, USRP)
+#
+# System-level packages (install via apt, not pip):
+#   sudo apt install rtl-sdr librtlsdr-dev soapysdr-module-rtlsdr
+#   sudo apt install multimon-ng        # legacy digital mode decoder
+#   sudo apt install gnuradio           # full signal processing (large install)
